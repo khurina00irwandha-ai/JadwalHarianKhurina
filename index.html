@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Harian Khurina ✨</title>
+    
+    <!-- Google Fonts: Quicksand for a soft, rounded aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for cute icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FDE2E4',
+                            purple: '#E2ECE9',
+                            blue: '#B5E2FA',
+                            yellow: '#F9F871',
+                            green: '#D4F0F0',
+                            peach: '#FFDAC1'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.3s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb7b2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff9a9e;
+        }
+        
+        body {
+            /* Soft gradient background */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        .task-done {
+            text-decoration: line-through;
+            color: #9ca3af;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="text-gray-700 min-h-screen py-8 px-4 flex justify-center selection:bg-pink-200 selection:text-pink-900">
+
+    <main class="w-full max-w-lg">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8 animate-fade-in">
+            <div class="inline-block p-4 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 mb-4 shadow-sm border-2 border-white">
+                <i class="ph ph-sparkle text-4xl text-pink-500"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-500">
+                Halo, Khurina!
+            </h1>
+            <p class="text-gray-500 mt-2 font-medium" id="current-date">Memuat tanggal...</p>
+            <p class="text-sm text-gray-400 mt-1">Semoga harimu menyenangkan dan produktif ya! 🌸</p>
+        </header>
+
+        <!-- Add Task Form -->
+        <section class="glass-card rounded-3xl p-6 mb-8 animate-slide-up relative overflow-hidden">
+            <!-- Decorative blur blob -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30"></div>
+            
+            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 relative z-10">
+                <i class="ph ph-plus-circle text-pink-400 text-xl"></i> Tambah Jadwal Baru
+            </h2>
+            
+            <form id="task-form" class="space-y-4 relative z-10">
+                <div class="flex gap-3">
+                    <div class="w-1/3">
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Waktu</label>
+                        <input type="time" id="task-time" required
+                            class="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all">
+                    </div>
+                    <div class="w-2/3">
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Kategori</label>
+                        <select id="task-category" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all text-sm appearance-none cursor-pointer">
+                            <option value="rutinitas">🔁 Rutinitas</option>
+                            <option value="hobi">🎨 Hobi</option>
+                            <option value="belajar">📚 Belajar</option>
+                            <option value="kerja">💻 Kerja</option>
+                            <option value="santai">☕ Waktu Santai</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1">Kegiatan</label>
+                    <input type="text" id="task-name" placeholder="Misal: Membaca buku novel, Skincare malam..." required
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-300 transition-all">
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3 mt-2 rounded-xl text-white font-semibold shadow-md bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 transform hover:-translate-y-0.5 transition-all flex justify-center items-center gap-2">
+                    <i class="ph ph-calendar-plus text-lg"></i> Tambahkan ke Jadwal
+                </button>
+            </form>
+        </section>
+
+        <!-- Task List Section -->
+        <section class="animate-slide-up" style="animation-delay: 0.1s;">
+            <div class="flex justify-between items-end mb-4 px-2">
+                <h2 class="text-xl font-bold text-gray-700 flex items-center gap-2">
+                    <i class="ph ph-list-dashes text-pink-400 text-2xl"></i> Agendaku Hari Ini
+                </h2>
+                <span id="task-counter" class="text-xs font-semibold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">0 Kegiatan</span>
+            </div>
+
+            <!-- Empty State (Hidden by default, shown via JS) -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-10 text-center glass-card rounded-3xl">
+                <img src="https://api.iconify.design/noto:cherry-blossom.svg" alt="Bunga" class="w-16 h-16 mb-3 opacity-80">
+                <p class="text-gray-500 font-medium">Belum ada jadwal hari ini.</p>
+                <p class="text-sm text-gray-400">Yuk, mulai rencanakan harimu, Khurina!</p>
+            </div>
+
+            <!-- List Container -->
+            <ul id="task-list" class="space-y-3">
+                <!-- Tasks will be injected here via JS -->
+            </ul>
+        </section>
+
+    </main>
+
+    <script>
+        // --- State Management ---
+        // Load data from LocalStorage or start with empty array
+        let tasks = JSON.parse(localStorage.getItem('khurina_schedule')) || [];
+
+        // DOM Elements
+        const form = document.getElementById('task-form');
+        const listContainer = document.getElementById('task-list');
+        const emptyState = document.getElementById('empty-state');
+        const taskCounter = document.getElementById('task-counter');
+
+        // Categories Configuration (Colors & Icons)
+        const categoryConfig = {
+            'rutinitas': { color: 'bg-pastel-blue text-blue-700', icon: 'ph-arrows-clockwise' },
+            'hobi':      { color: 'bg-pastel-pink text-pink-700', icon: 'ph-palette' },
+            'belajar':   { color: 'bg-pastel-yellow text-yellow-700', icon: 'ph-book-open' },
+            'kerja':     { color: 'bg-pastel-purple text-purple-700', icon: 'ph-laptop' },
+            'santai':    { color: 'bg-pastel-green text-green-700', icon: 'ph-coffee' }
+        };
+
+        // --- Initialization ---
+        function init() {
+            displayDate();
+            renderTasks();
+        }
+
+        // --- Display Current Date ---
+        function displayDate() {
+            const dateElement = document.getElementById('current-date');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('id-ID', options);
+            dateElement.innerText = today;
+        }
+
+        // --- Save to LocalStorage ---
+        function saveTasks() {
+            localStorage.setItem('khurina_schedule', JSON.stringify(tasks));
+            renderTasks();
+        }
+
+        // --- Add New Task ---
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const time = document.getElementById('task-time').value;
+            const name = document.getElementById('task-name').value;
+            const category = document.getElementById('task-category').value;
+
+            const newTask = {
+                id: Date.now(), // unique ID based on timestamp
+                time: time,
+                name: name,
+                category: category,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveTasks();
+            
+            // Reset form
+            document.getElementById('task-time').value = '';
+            document.getElementById('task-name').value = '';
+            
+            // Small visual feedback (Optional focus back to name)
+            document.getElementById('task-time').focus();
+        });
+
+        // --- Toggle Completed Status ---
+        function toggleTask(id) {
+            tasks = tasks.map(task => {
+                if (task.id === id) {
+                    return { ...task, completed: !task.completed };
+                }
+                return task;
+            });
+            saveTasks();
+        }
+
+        // --- Delete Task ---
+        function deleteTask(id) {
+            // Add a small confirmation to prevent accidental deletes
+            if(confirm("Yakin ingin menghapus jadwal ini?")) {
+                tasks = tasks.filter(task => task.id !== id);
+                saveTasks();
+            }
+        }
+
+        // --- Render List to DOM ---
+        function renderTasks() {
+            // Sort tasks by time chronologically
+            tasks.sort((a, b) => a.time.localeCompare(b.time));
+
+            // Update Counter
+            taskCounter.innerText = `${tasks.length} Kegiatan`;
+
+            // Handle Empty State
+            if (tasks.length === 0) {
+                emptyState.classList.remove('hidden');
+                listContainer.innerHTML = '';
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Generate HTML for each task
+            listContainer.innerHTML = tasks.map(task => {
+                const config = categoryConfig[task.category];
+                const checkedClass = task.completed ? 'task-done' : '';
+                const checkboxIcon = task.completed ? 'ph-check-circle-fill text-pink-500' : 'ph-circle text-gray-300';
+                const opacityClass = task.completed ? 'opacity-70 bg-gray-50/50' : 'bg-white/80';
+
+                return `
+                    <li class="glass-card ${opacityClass} rounded-2xl p-4 flex items-center gap-4 transition-all hover:shadow-md animate-fade-in group">
+                        
+                        <!-- Checkbox -->
+                        <button onclick="toggleTask(${task.id})" class="flex-shrink-0 focus:outline-none transform hover:scale-110 transition-transform">
+                            <i class="ph ${checkboxIcon} text-2xl"></i>
+                        </button>
+
+                        <!-- Content -->
+                        <div class="flex-grow ${checkedClass} cursor-pointer" onclick="toggleTask(${task.id})">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-sm font-bold text-gray-800">${task.time}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${config.color} flex items-center gap-1 uppercase tracking-wider">
+                                    <i class="ph ${config.icon}"></i> ${task.category}
+                                </span>
+                            </div>
+                            <p class="font-medium text-gray-700 leading-tight">${task.name}</p>
+                        </div>
+
+                        <!-- Delete Button -->
+                        <button onclick="deleteTask(${task.id})" class="flex-shrink-0 text-gray-300 hover:text-red-400 focus:outline-none transition-colors p-2 rounded-full hover:bg-red-50">
+                            <i class="ph ph-trash text-lg"></i>
+                        </button>
+
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Run on load
+        init();
+    </script>
+</body>
+</html>
